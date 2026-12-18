@@ -7,9 +7,9 @@
 Before making substantive edits, Claude Code must:
 
 1. Read `docs/codex/INDEX.md` for navigation.
-2. Read `docs/codex/STATUS.md` as the mandatory single AI-facing source of truth. Do not rely on `INDEX.md` alone.
+2. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 3. If this is a Git repository:
-   a. Run `git pull` to sync with the remote before making changes.
+   a. Run `git pull --ff-only` to sync with the remote before making changes.
    b. Run `git status` before editing.
 4. Identify whether Claude Code is taking over work last handled by Codex, continuing its own previous work, or resuming on a different device, directory, or virtual environment.
 5. Check local environment details only when the task requires execution or `STATUS.md` says recheck is required.

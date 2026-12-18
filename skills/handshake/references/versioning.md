@@ -2,7 +2,18 @@
 
 ## Current Release
 
-Version: 2.1.0-beta
+Version: 2.2.0-beta
+Date: 2026-12-18
+Status: beta prerelease
+
+- Bounded STATUS startup, ranked Chinese and English lookup, paged expansion and retry-safe entry append.
+- Moved maintenance details out of the startup skill and aligned hooks and templates.
+- Existing 2.x Markdown is read in place. No database, index rebuild or migration. Use manual append on custom layouts.
+
+## Previous Releases
+
+### 2.1.0-beta
+
 Date: 2026-06-08
 Status: multi-platform adaptation beta
 
@@ -21,8 +32,6 @@ Compatibility:
 - Existing target-project records remain unchanged.
 - Installers should use `handshake/` or `skills/handshake/`, not the repository root compatibility `SKILL.md`.
 - Suggested Git tag after commit: `v2.1.0-beta`.
-
-## Previous Releases
 
 ### 2.0.0
 

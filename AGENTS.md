@@ -22,7 +22,7 @@ Before substantial work:
 5. Run `git pull --ff-only` when Git is available.
 6. Run `git status --short --branch` before editing.
 
-If repository-local HandShake records are present, also read `docs/codex/STATUS.md`. If they are missing, inspect the repository directly and create/update the records before closing substantial work.
+If repository-local HandShake records are present, read `docs/codex/STATUS.md` via `python skills/handshake/scripts/recall.py .`. Search and expand only relevant history. If they are missing, inspect the repository directly and create/update the records before closing substantial work.
 
 ## Editing Rules
 

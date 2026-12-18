@@ -79,7 +79,7 @@ Recommended sections:
 
 Rules:
 
-- Keep the current snapshot short and current.
+- Read via `scripts/recall.py`. Refresh current facts in place. Append a short delta instead of copying the snapshot or raw command output.
 - Append each session entry to the end of `Session Log`.
 - Use `YYYY-MM-DD HH:MM` timestamps in every session entry.
 - Record changed files, commands, verification, TODO changes, durable decisions, risks, blockers, and next steps in the entry.

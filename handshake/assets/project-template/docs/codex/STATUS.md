@@ -62,17 +62,10 @@ Record only when local setup matters, such as changed device, path, interpreter,
 
 ## Session Log
 
-Append new entries below this line. Use `YYYY-MM-DD HH:MM` so same-day work remains ordered. Do not overwrite previous entries.
+Append one short delta per substantial session. Keep earlier entries intact.
 
-### YYYY-MM-DD HH:MM - Codex / Claude Code / user
+### YYYY-MM-DD HH:MM - agent
 
-- Objective:
-- Work completed:
-- Files changed:
-- Commands run:
-- Verification:
-- TODO changes:
-- Decisions/risks:
-- Environment notes:
-- Git status:
-- Next step:
+- Change and relevant paths:
+- Verification and key command:
+- Open issue or next step:

@@ -1,6 +1,6 @@
 # HandShake-Skill
 
-当前版本：`2.1.0-beta`
+当前版本：`2.2.0-beta`
 
 HandShake-Skill 用来让 Codex、Claude Code、Cursor、Gemini CLI、OpenCode 等 AI 编程工具在同一个项目里连续工作。它的核心很简单：在目标项目里维护一份面向 AI 的 `docs/codex/STATUS.md`，再用中文 `version/` 记录给用户看得懂的进度和版本变化。
 
@@ -74,7 +74,7 @@ OpenCode 安装说明位于：
 .opencode\INSTALL.md
 ```
 
-Claude/Cursor 插件共享 `hooks/session_start.py`。session-start hook 只注入轻量路由说明，真正执行时仍应读取当前 `SKILL.md`、项目 `AGENTS.md` 和目标项目的 `docs/codex/STATUS.md`。
+Claude/Cursor 插件共享 `hooks/session_start.py`。session-start hook 只注入轻量路由说明，接手时读取技能和项目指令，通过 `recall.py` 查看状态摘要。
 
 ## 初始化目标项目
 
@@ -134,6 +134,25 @@ python skills\handshake\scripts\update_installed_skill.py --zip C:\Downloads\Han
 
 安装脚本会识别仓库根目录、`handshake/` 或 `skills/handshake/`，并验证目标确实是完整 HandShake skill 包，避免把根层兼容 `SKILL.md` 当成可安装包。
 
+## 长项目接手和历史检索
+
+在项目根目录运行。示例使用仓库内的脚本路径，安装后请换成所用技能目录里的 `scripts/recall.py`。旧项目无需迁移。
+
+```text
+python skills/handshake/scripts/recall.py .
+python skills/handshake/scripts/recall.py . --search "解码器 超时" --limit 3
+python skills/handshake/scripts/recall.py . --expand L42
+python skills/handshake/scripts/recall.py . --budget 1200
+```
+
+- 默认输出最多 2,400 个 Unicode 字符，含换行。启动时按栏目分配空间，展示当前状态、待办、阻塞等和最近两条记录。省略号表示有截断。自定义格式尽量识别中文标题、时间列表和日期标题，无法识别时查看首尾。
+- 搜索范围仅为目标项目的 `docs/codex/STATUS.md`。短语优先，结合英文词项、中文相邻双字、命中覆盖和稀有程度排序，同分按时间和位置取新。默认最多四条。建议使用特征词、日期、函数名或路径。复制返回的 `L行号` 或 `L行号:字符偏移` 展开原文，按下一页提示继续。文件变化后重新搜索。
+- 命令用 Python 标准库在本机扫描 Markdown。字符预算限制返回给模型的文本，磁盘读取仍随文件长度增长。无需后台服务、向量模型或持久索引。不会上传内容、自动采集对话或删除历史。
+- 更新快照时用新状态替换过时状态，保留未解决的问题和长期约束。标准日志可将一条完整 UTF-8 记录从标准输入传给 `--append`。首行用 `### YYYY-MM-DD HH:MM - agent`，正文简述变化、验证和下一步。相同记录重试不会重复追加。该选项不更新快照或中文进度，也不改写自定义布局。
+- 设计参考 [dsh-memsearch 0.1.7](https://github.com/clouwer/dsh-memsearch) 的轻提示、按需回忆和防重复写入，保留 HandShake 的项目内单文件记录。
+
+回归测试从仓库根目录的 `tmp/` 运行 `python -X utf8 -m unittest discover -s ../tests`。测试使用 `tests/data/` 中的输入与 `tests/ref/` 中的参考输出。
+
 ## 仓库结构
 
 ```text
@@ -157,6 +176,6 @@ python -m json.tool .claude-plugin\plugin.json
 python -m json.tool .cursor-plugin\plugin.json
 python -m json.tool hooks\hooks.json
 python -m json.tool hooks\hooks-cursor.json
-python -m py_compile skills\handshake\scripts\init_project_handoff.py skills\handshake\scripts\check_project_handoff.py skills\handshake\scripts\install_claude_skill.py skills\handshake\scripts\update_installed_skill.py hooks\session_start.py
+python -m py_compile skills\handshake\scripts\recall.py skills\handshake\scripts\init_project_handoff.py skills\handshake\scripts\check_project_handoff.py skills\handshake\scripts\install_claude_skill.py skills\handshake\scripts\update_installed_skill.py hooks\session_start.py
 git diff --check
 ```

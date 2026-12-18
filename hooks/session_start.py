@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 
 
@@ -14,13 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def additional_context() -> str:
     return (
         "<HANDSHAKE_PLUGIN_CONTEXT>\n"
-        "HandShake is available in this repository as a multi-agent continuity skill.\n"
-        "Use skills/handshake/SKILL.md for the authoritative workflow. "
-        "Use AGENTS.md for repository maintenance rules when editing this skill repository.\n"
-        "For target projects, initialize or read AGENTS.md, CLAUDE.md, "
-        "docs/codex/INDEX.md, docs/codex/STATUS.md, version/工作进度.md, "
-        "and version/版本迭代记录.md. Treat docs/codex/STATUS.md as the "
-        "single AI-facing source of truth and append timestamped session logs.\n"
+        f"Follow {ROOT / 'skills/handshake/SKILL.md'} and project instructions. "
+        f'For STATUS run python "{ROOT / "skills/handshake/scripts/recall.py"}" '
+        '"<project-root>" once. Search and expand history only as needed. '
+        "Skip full logs and version files at startup.\n"
         "</HANDSHAKE_PLUGIN_CONTEXT>"
     )
 
@@ -37,7 +35,7 @@ def main() -> int:
     else:
         payload = {"additional_context": context}
 
-    print(json.dumps(payload, ensure_ascii=False))
+    sys.stdout.buffer.write((json.dumps(payload, ensure_ascii=False) + "\n").encode("utf-8"))
     return 0
 
 

@@ -3,7 +3,7 @@
 Current version:
 
 ```text
-2.1.0-beta
+2.2.0-beta
 ```
 
 This folder contains the authoritative HandShake skill package:
@@ -50,7 +50,7 @@ version/工作进度.md
 version/版本迭代记录.md
 ```
 
-`docs/codex/STATUS.md` is the single AI-facing operational source of truth. `version/工作进度.md` is the Chinese user-facing progress log. `version/版本迭代记录.md` changes only when a project version or release changes.
+Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup. `docs/codex/STATUS.md` is the single AI-facing operational source of truth. `version/工作进度.md` is the Chinese user-facing progress log. `version/版本迭代记录.md` changes only when a project version or release changes.
 
 ## Initialize A Project
 

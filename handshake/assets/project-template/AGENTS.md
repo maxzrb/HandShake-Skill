@@ -9,9 +9,9 @@ Before substantial work, the active AI agent must:
 1. Read this file.
 2. If running in Claude Code, read `CLAUDE.md` if present.
 3. Read `docs/codex/INDEX.md` for navigation.
-4. Read `docs/codex/STATUS.md` as the mandatory single AI-facing source of truth. Do not rely on `INDEX.md` alone.
+4. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 5. If this is a Git repository:
-   a. Run `git pull` to synchronize with the remote before making any changes.
+   a. Run `git pull --ff-only` to synchronize with the remote before making any changes.
    b. Run `git status` to see branch, commit, staged, unstaged, and untracked files.
 6. Identify whether this is a new session, Codex taking over from Claude Code, Claude Code taking over from Codex, same-tool continuation, or cross-device/cross-environment continuation.
 7. Check local environment details only when the task involves execution, Python, dependencies, changed paths, changed devices, changed virtual environments, or `STATUS.md` says recheck is required.
@@ -27,7 +27,7 @@ The active agent must keep it current:
 - Update the current snapshot near the top when goals, state, risks, TODOs, decisions, verification, or Git sync changes.
 - Append every substantial session entry at the end of the `Session Log` section.
 - Use `YYYY-MM-DD HH:MM` timestamps so same-day operations remain ordered.
-- Record changed files, commands run, verification results, TODO changes, decisions, blockers, remaining issues, next steps, and Git status.
+- Record only changes to files, key commands, verification, tasks, decisions, blockers, next steps and Git state.
 - Record environment notes inside `STATUS.md` only when a changed device, path, interpreter, virtual environment, dependency, command, or local setup issue matters.
 
 Do not create or rely on separate default `HANDOFF.md`, `TODO.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `PROGRESS.zh-CN.md`, `PYTHON.md`, or `PAPER.md` files. If old split files exist, migrate their useful information into `STATUS.md`.

@@ -1,38 +1,21 @@
 # Project Status
 
-Last updated: 2026-06-08 21:49
+Last updated: 2026-12-18 22:28
 Updated by: Codex
 
 ## Current Snapshot
 
-- Current objective: Improve HandShake skill repository architecture by learning from an external multi-platform skill/plugin layout.
-- Current state: Multi-platform repository entries, plugin manifests, simplified Python hook, install notes, README updates, `2.1.0-beta` version metadata, and installer source detection changes are implemented locally and self-checked.
-- Last active agent: Codex.
-- Likely next agent: Codex, Claude Code, Cursor, Gemini CLI, or OpenCode.
-- Next recommended step: Review the diff, optionally install `PyYAML` to run `quick_validate.py`, then commit the `2.1.0-beta` adaptation changes.
+- Current objective: Ship the bounded STATUS workflow as v2.2.0-beta.
+- Current state: 2.2.0-beta package and CLI regression suite ready for distribution.
+- Next recommended step: Verify discovery in native plugin sessions before stable release.
 
 ## Active TODO
 
-- [ ] Optional validation: install or provide `PyYAML` for the active Python interpreter, then run `quick_validate.py` on `skills/handshake` and `handshake`.
-  - Owner: user or next agent
-  - Status: blocked by missing Python dependency in current environment
-  - Relevant files: `skills/handshake/SKILL.md`, `handshake/SKILL.md`
-  - Notes/blockers: `quick_validate.py` failed with `ModuleNotFoundError: No module named 'yaml'`.
-- [ ] Review and commit the multi-platform adaptation changes.
-  - Owner: user or next agent
-  - Status: pending
-  - Relevant files: root agent/plugin files, `skills/handshake/`, `handshake/`, README files
-  - Notes/blockers: working tree intentionally has uncommitted changes.
+- [ ] Check discovery and routing in native Claude Code and Cursor sessions before stable release.
 
 ## Recently Completed
 
-- 2026-06-08 21:40: Added repository-level `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, compatibility `SKILL.md`, `.codex/INSTALL.md`, `.opencode/INSTALL.md`, `.cursor-plugin/plugin.json`, and shared plugin hooks.
-- 2026-06-08 21:40: Updated `.claude-plugin/plugin.json` to declare `displayName`, `homepage`, `keywords`, `skills`, and `hooks`.
-- 2026-06-08 21:40: Updated HandShake package metadata and docs to version `2.1.0-beta`.
-- 2026-06-08 21:40: Hardened `update_installed_skill.py` so the repository root compatibility `SKILL.md` is not mistaken for an installable package.
-- 2026-06-08 21:40: Synchronized `handshake/` from `skills/handshake/`.
-- 2026-06-08 21:40: Initialized repository-local HandShake records under `docs/codex/` and `version/`.
-- 2026-06-08 21:46: Self-checked for reference-skill leakage, reduced hook duplication, and marked the adaptation as `2.1.0-beta`.
+- Tested 2.2.0-beta on four read-only project logs. No history migration needed.
 
 ## Decisions
 
@@ -51,49 +34,20 @@ Updated by: Codex
 
 ## Risks And Blockers
 
-- Risk/blocker: `quick_validate.py` could not run because `PyYAML` is missing in the current Python environment.
-  - Impact: Basic skill validator results are unavailable for this session.
-  - Mitigation or next check: Install `PyYAML` or run the validator in an environment that already has it, then validate both package directories.
-- Risk/blocker: Plugin hook schemas are modeled after an external multi-platform skill/plugin layout and validated as JSON, but not exercised inside Claude Code/Cursor runtime here.
-  - Impact: Runtime-specific hook behavior should be tested after installing/loading the plugin.
-  - Mitigation or next check: Start Claude Code with `claude --plugin-dir .` and check session-start behavior.
+- Hook JSON and emitted context verified. Native plugin runtimes untested.
 
 ## Environment Notes
 
-- Current known environment: Windows PowerShell, repository path `D:\pyprogram\handshake`, branch `main`, current date/time from shell `2026-06-08 21:49`.
-- Recheck required before: release tagging, plugin runtime testing, or running `quick_validate.py`.
-- Local-only notes: Git safe.directory was added globally for `D:/pyprogram/handshake` because Git reported dubious ownership.
+- Python 3.14 on Windows. Runtime helper uses the standard library. Token measurements used temporary tiktoken with o200k_base.
 
 ## Verification And Commands
 
-- Commands run:
-  - `git pull --ff-only`: already up to date.
-  - `curl.exe --ssl-no-revoke ...`: inspected external reference root/platform/plugin files after standard curl failed on Windows certificate revocation checking.
-  - `python scripts\sync_root_mirror.py`: synchronized root mirror successfully.
-  - `python scripts\sync_root_mirror.py --check`: root mirror is synchronized.
-  - `python -m json.tool .claude-plugin\plugin.json`: passed.
-  - `python -m json.tool .cursor-plugin\plugin.json`: passed.
-  - `python -m json.tool hooks\hooks.json`: passed.
-  - `python -m json.tool hooks\hooks-cursor.json`: passed.
-  - `python -m py_compile ... hooks\session_start.py`: passed.
-  - `python skills\handshake\scripts\update_installed_skill.py --source . --target $env:TEMP\handshake-install-test\skills\handshake --force`: created test install from `D:\pyprogram\handshake\handshake`.
-  - `python hooks\session_start.py`: emitted JSON additional context.
-  - `python hooks\session_start.py`: emitted JSON additional context after hook simplification.
-  - `git diff --check`: no whitespace errors; only CRLF conversion warnings.
-- Tests/checks:
-  - Mirror sync, JSON validation, Python compilation, install source detection, hook output, grep leakage/version audit, HandShake record checker, and diff whitespace checks passed.
-- Not run:
-  - `quick_validate.py` for both skill package directories failed because the active Python environment lacks `yaml`.
-  - Plugin runtime loading in Claude Code/Cursor was not performed.
+- 10 CLI regression tests passed. Mirror, manifests, quick_validate, hook schemas, new project and local installs verified.
+- On four projects, returning a 2400-character view saved 96.59–99.04% versus including the full STATUS text.
 
 ## Git Sync
 
-- Git repository: yes
-- Branch: `main`
-- Last known commit: `5a6b878`
-- Uncommitted changes: yes
-- Working tree clean: no
-- Commit recommended before switching agents/devices: yes
+- Branch: main. Base: a21fb16. Release tag: v2.2.0-beta. Check live refs for publication state.
 
 ## Session Log
 
@@ -137,3 +91,12 @@ Append new entries below this line. Use `YYYY-MM-DD HH:MM` so same-day work rema
 - Environment notes: none new.
 - Git status: branch `main`, uncommitted changes present, working tree not clean.
 - Next step: Review, optionally install `PyYAML` and rerun validator, commit, then create annotated tag `v2.1.0-beta`.
+
+### 2026-12-18 22:17 - Codex
+- Implemented 2.2.0-beta in skills/handshake, synchronized handshake/, hooks and project templates. Local Markdown search, paged expansion and retry-safe append. Adapted dsh-memsearch's lightweight recall without external services.
+- Passed unittest discover -s ../tests (10), both validators, mirror check, initialization, local installation and both installed CLI smoke tests. Four read-only samples measured with o200k_base.
+- Git main a21fb16, uncommitted. Review and commit before switching. Native Claude Code and Cursor smoke tests remain.
+
+### 2026-12-18 22:28 - Codex
+- Prepared the v2.2.0-beta prerelease, installation ZIP and compatibility notes. Existing 2.x project logs remain in place.
+- Re-ran the 10 CLI regressions under tmp. All passed. Native Claude Code and Cursor plugin loading still needs a smoke test before stable release.

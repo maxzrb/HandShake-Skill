@@ -1,0 +1,5 @@
+[current L2] - Current objective: 恢复播放 - Next recommended step: 验收
+[todo L6] - [ ] 检查字幕
+[risk L10] - 等待样本
+[recent L19] ### 2026-08-03 09:00 - Claude - 修复字幕切换。
+[recent L22] ### 2026-08-02 08:00 - Codex - 缓存更新。

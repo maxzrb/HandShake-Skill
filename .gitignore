@@ -18,3 +18,4 @@ Thumbs.db
 
 # AI agent local state
 .claude/
+/tmp/

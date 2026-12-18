@@ -4,11 +4,7 @@ This directory stores the single AI-facing operational status record for Codex a
 
 ## Mandatory Status Entry
 
-Before planning, editing, running commands beyond orientation, or answering project-status questions, every AI agent must read:
-
-```text
-docs/codex/STATUS.md
-```
+Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 
 `STATUS.md` is the only AI-facing operational source of truth. This `INDEX.md` is only a navigation file; it does not replace reading `STATUS.md`.
 
@@ -17,7 +13,7 @@ docs/codex/STATUS.md
 1. `AGENTS.md`
 2. `CLAUDE.md` when using Claude Code
 3. `docs/codex/INDEX.md`
-4. `docs/codex/STATUS.md`
+4. Bounded STATUS view above
 5. Git state with `git pull` and `git status` when this is a Git repository
 
 Do not use separate default `HANDOFF.md`, `TODO.md`, `DECISIONS.md`, `ENVIRONMENT.md`, `PROGRESS.zh-CN.md`, `PYTHON.md`, or `PAPER.md` records. Their concerns belong in `STATUS.md`.
@@ -25,7 +21,7 @@ Do not use separate default `HANDOFF.md`, `TODO.md`, `DECISIONS.md`, `ENVIRONMEN
 ## Before Editing
 
 - Read the current snapshot in `STATUS.md`.
-- Read the latest entries at the end of the `Session Log`.
+- Use the two recent entries in the view. Expand only a relevant truncated section.
 - Check active TODOs, blockers, decisions, verification, and Git sync sections.
 - If the task involves running code, changing environments, Python dependencies, local paths, or a different device, check the environment notes section and verify locally before relying on old results.
 - Check `git status` before editing.

@@ -45,7 +45,7 @@ Do not use split default records such as `HANDOFF.md`, `TODO.md`, `DECISIONS.md`
 3. In Claude Code, read `CLAUDE.md` if present. It should import `AGENTS.md` and add Claude-specific reminders.
 4. Read any nested `AGENTS.md` that applies to files being edited.
 5. Read `docs/codex/INDEX.md` if present.
-6. Read `docs/codex/STATUS.md` as the mandatory operational source of truth. Do not rely on `INDEX.md` alone.
+6. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 7. Determine the takeover scenario:
    - new AI session taking over an existing project
    - Codex taking over from Claude Code
@@ -54,7 +54,7 @@ Do not use split default records such as `HANDOFF.md`, `TODO.md`, `DECISIONS.md`
    - cross-device, cross-directory, or changed-virtual-environment continuation
 8. Check local environment details only when the request, command execution, `STATUS.md`, or a failure mode makes them relevant.
 9. If Git is available:
-   a. Run `git pull` to synchronize with the remote before making changes.
+   a. Run `git pull --ff-only` to synchronize with the remote before making changes.
    b. Check current branch, latest commit, staged, unstaged, and untracked files.
    c. If the pull reveals new remote commits, review them before editing.
 10. Detect whether a specialized skill or project workflow applies.
@@ -84,8 +84,8 @@ Do not use `version/工作进度.md` or `version/版本迭代记录.md` as start
 Before ending substantial work:
 
 1. Update the current snapshot in `docs/codex/STATUS.md`.
-2. Append a timestamped session log entry to the end of `STATUS.md`.
-3. Record completed work, changed or created files, commands run, result summaries, verification, TODO changes, decisions, risks, blockers, remaining issues, next steps, and Git status.
+2. Append one concise timestamped delta to `STATUS.md` at EOF. Do not duplicate the snapshot, paste logs or rewrite history.
+3. Include changed paths, key commands and verification, decisions, active blockers, next steps and Git changes only when relevant.
 4. Append a timestamped user-facing entry to the end of `version/工作进度.md`.
 5. Update `version/版本迭代记录.md` only when the project version or release changed.
 6. Report Git synchronization state, whether the working tree is clean, and whether a commit is recommended before switching tools or devices.
@@ -134,7 +134,7 @@ If `CLAUDE.md` is missing in a Claude Code workflow:
 
 If `docs/codex/INDEX.md` is missing:
 
-- Read `docs/codex/STATUS.md` directly if present.
+- Use the bounded STATUS view if present.
 - Recommend initializing the current HandShake templates.
 
 If `docs/codex/STATUS.md` is missing:
