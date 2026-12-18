@@ -134,3 +134,85 @@ class RecallTest(unittest.TestCase):
                 break
             ref = tail[:-1]
         self.assertEqual("".join(chunks), block)
+
+    def test_ledger(self):
+        self.path.write_bytes(sample("data/ledger.md").encode())
+        actual = self.call("--state")
+        stripped = re.sub(r"^\[L[0-9:]+\] - ", "", actual, flags=re.M)
+        self.assertEqual(stripped, sample("ref/ledger.txt"))
+        current = self.call()
+        self.assertIn("只用公开来源", current)
+        self.assertNotIn("插图待验收", current)
+        pending = self.call("--search", "待办")
+        for word in ("缺少授权", "等待确认", "复核脚注"):
+            self.assertIn(word, pending)
+        for word in ("插图待验收", "开始调查", "旧口径", "仅作示例"):
+            self.assertNotIn(word, pending)
+
+    def test_state_page(self):
+        self.path.write_bytes(sample("data/ledger.md").encode())
+        page = self.call("--state", "--budget", "180")
+        self.assertLessEqual(len(page), 180)
+        offset = re.search(r"--skip (\d+)", page)[1]
+        after = self.call("--state", "--skip", offset)
+        self.assertEqual(page[:page.rfind("[")] + after, self.call("--state"))
+
+    def test_resolution(self):
+        self.path.write_bytes(sample("data/review.md").encode())
+        self.assertEqual(self.call(), sample("ref/review.txt"))
+        self.assertEqual(self.call("--search", "五倍缩放"), sample("ref/scale.txt"))
+        self.assertIn("翻译仍需双人核对", self.call("--search", "翻译待办"))
+        self.assertNotIn("v4.1.0 待验收", self.call("--search", "待办"))
+
+    def test_collection(self):
+        self.path.write_bytes(sample("data/archive.md").encode())
+        for term in ("permanent exclusions", "ff7801234"):
+            self.assertEqual(self.call("--search", term), sample("ref/archive.txt"))
+        partial = self.call("--search", "permanent exclusions", "--budget", "210")
+        self.assertLessEqual(len(partial), 210)
+        count, ref = re.search(r"(\d+)/5 rows, --expand (L[0-9:]+)", partial).groups()
+        tail = self.call("--expand", ref)
+        self.assertEqual(len(tail.splitlines()) + int(count), 5)
+        self.assertIn("ff7801234", self.call("--search", "ff7801234", "--budget", "180"))
+
+    def test_scoped_tasks(self):
+        self.path.write_bytes(sample("data/ledger.md").encode())
+        self.assertEqual(self.call("--search", "脚注待办"), sample("ref/footnote.txt"))
+        self.assertEqual(self.call("--search", "插图待办"), "No matches.\n")
+        self.assertEqual(self.call("--search", "pending translation"), "No matches.\n")
+
+    def test_multiple_tables(self):
+        self.path.write_bytes(sample("data/regions.md").encode())
+        self.assertEqual(self.call("--search", "永久排除"), sample("ref/regions.txt"))
+
+    def test_rewrite(self):
+        self.path.write_bytes(sample("data/catalog.md").encode())
+        before = self.path.read_bytes()
+        self.assertEqual(self.call("--probe", "buying freeze"), "No matches.\n")
+        result = self.call("--probe", "acquisition", "--anchor", "ＡＴＬＡＳ", "--limit", "1")
+        self.assertEqual(result, sample("ref/probe.txt"))
+        ref = result.split("]")[0][1:]
+        self.assertTrue(self.call("--expand", ref).startswith("- Acquisition suspended"))
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_probe_context(self):
+        self.path.write_bytes(sample("data/catalog.md").encode())
+        self.assertEqual(self.call("--probe", "Atlas", "--limit", "1"), sample("ref/catalog.txt"))
+        self.assertEqual(self.call("--probe", "pending", "--anchor", "Atlas"), "No matches.\n")
+        self.assertEqual(self.call("--search", "acquisition", "--anchor", "unknown"), "No matches.\n")
+        self.assertIn("west wing", self.call("--search", "acquisition", "--anchor", "Terra"))
+        self.assertNotIn("east wing", self.call("--search", "acquisition", "--anchor", "Terra"))
+
+    def test_probe_collection(self):
+        self.path.write_bytes(sample("data/archive.md").encode())
+        self.assertEqual(self.call("--probe", "permanent exclusions"), sample("ref/archive.txt"))
+        self.assertIn("--expand L2:", self.call("--probe", "permanent exclusions", "--budget", "210"))
+
+    def test_probe_limits(self):
+        self.path.write_bytes(sample("data/catalog.md").encode())
+        for args in (("--probe", " "), ("--anchor", "Atlas"), ("--probe", "a", "--search", "b"),
+                     ("--probe", "a", "--anchor", " "), ("--state", "--anchor", "Atlas")):
+            self.call(*args, error=True)
+        page = self.call("--probe", "acquisition", "--budget", "160")
+        self.assertLessEqual(len(page), 160)
+        self.assertIn("Acquisition", page)

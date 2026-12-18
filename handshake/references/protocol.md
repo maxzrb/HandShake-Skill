@@ -45,7 +45,7 @@ Do not use split default records such as `HANDOFF.md`, `TODO.md`, `DECISIONS.md`
 3. In Claude Code, read `CLAUDE.md` if present. It should import `AGENTS.md` and add Claude-specific reminders.
 4. Read any nested `AGENTS.md` that applies to files being edited.
 5. Read `docs/codex/INDEX.md` if present.
-6. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
+6. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Use `--probe` for missing evidence. If insufficient, expand a relevant hit with `--expand` or rephrase once in project terms. Check tagged records with `--state`. Treat `[check?]` as a lead. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 7. Determine the takeover scenario:
    - new AI session taking over an existing project
    - Codex taking over from Claude Code
@@ -164,3 +164,21 @@ A HandShake closeout is complete when a new Codex or Claude Code session can ans
 - What is the current Git sync state?
 
 For Chinese-speaking users, `version/工作进度.md` should also be readable enough to understand current progress without reading Codex's internal management record.
+
+## Optional tagged records
+
+Put one complete fact per line in a dated log entry. Use a unique ID made of letters, digits, underscores, dots, slashes or hyphens. Reuse that ID only when the same item changes. For example, record `- [OPEN] figures: verify attribution` and, in a later entry, `- [DONE] figures: attribution verified`.
+
+- OPEN, PENDING and BLOCKED are active. PAUSED stays visible without becoming an active task.
+- PIN, BOUNDARY, EXCLUDE and EQUIVALENT preserve a decision, checkpoint, exclusion or mapping. Include scope and reason.
+- DONE, CANCELLED and SUPERSEDED retire an item. To reopen it explicitly, use OPEN with the same ID.
+
+`--state` keeps one row per ID, case-insensitive, by timestamp and then source line. Undated rows are initial values. Fenced examples do not count. Use the suggested `--skip` for more rows or `--expand` for a truncated description. A snapshot is still useful for immediate context. Keep it consistent with dated transitions. Legacy text stays searchable without tags. A similar later outcome on the same version can supersede a pending heading in the overview. Check original evidence when scope is unclear. For tables, row counts describe the source block only. Follow continuation references before relying on a complete set.
+
+## Agent-directed query reformulation
+
+Reuse an answer already present in the snapshot. Otherwise pass the unresolved question to `--probe`. Each ordinary hit carries up to 245 characters, including its reference. Explicit collections and identifier lookups can use the remaining command budget for whole tables. A reference addresses the source block or matching line. Use the bare block reference to recover context before an offset. Page complete sets only when needed.
+
+Choose the next action by reading the excerpts. For example, if a question about a purchase freeze only finds weather reports, try `--probe "acquisition suspended" --anchor "Atlas" --limit 2` when Atlas is the known collection. Preserve negative constraints, versions and target scope. Search for the missing relationship without assuming which option won. If the relevant decision heading is visible but its rationale was cut, use `--expand` on that section instead. Stop once the evidence suffices.
+
+`--anchor` requires a normalized substring in the same block, with whitespace collapsed, Unicode normalization, case folding and the usual measure normalization. A mention in a comparison can match. Verify the actual subject and dates. Avoid anchors inferred from guesses. Tagged state is reconciled across the file before filtering. For contradictory evidence, prefer a later explicit outcome that covers the same question. If one targeted follow-up cannot resolve a material gap, surface the uncertainty or inspect the authoritative project artifact. Do not loop through synonyms.

@@ -1,4 +1,4 @@
 name: HandShake
-description: Cross-agent continuity with a bounded STATUS view, on-demand history search and compact timestamped records.
+description: Cross-agent continuity with a bounded STATUS view, tagged tasks, on-demand history search and compact timestamped records.
 metadata:
-  default_prompt: "Follow HandShake. Read project rules and use this skill's scripts/recall.py on the project root for STATUS. Search or expand only relevant history. Refresh the snapshot and append one delta plus Chinese progress at closeout."
+  default_prompt: "Follow HandShake. Read project rules and use this skill's scripts/recall.py on the project root for STATUS. Probe missing facts with --probe. Expand a clear hit or rewrite once if evidence is insufficient. Refresh the snapshot and append one delta plus Chinese progress at closeout."

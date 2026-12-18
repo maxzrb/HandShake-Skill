@@ -17,7 +17,7 @@ def additional_context() -> str:
         "<HANDSHAKE_PLUGIN_CONTEXT>\n"
         f"Follow {ROOT / 'skills/handshake/SKILL.md'} and project instructions. "
         f'For STATUS run python "{ROOT / "skills/handshake/scripts/recall.py"}" '
-        '"<project-root>" once. Search and expand history only as needed. '
+        '"<project-root>" once. Use --probe for missing facts. Expand a clear hit or rephrase once if needed. '
         "Skip full logs and version files at startup.\n"
         "</HANDSHAKE_PLUGIN_CONTEXT>"
     )

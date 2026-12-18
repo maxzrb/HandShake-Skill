@@ -1,21 +1,21 @@
 # Project Status
 
-Last updated: 2026-12-18 22:28
+Last updated: 2026-12-19 00:54
 Updated by: Codex
 
 ## Current Snapshot
 
-- Current objective: Ship the bounded STATUS workflow as v2.2.0-beta.
-- Current state: 2.2.0-beta package and CLI regression suite ready for distribution.
-- Next recommended step: Verify discovery in native plugin sessions before stable release.
+- Current objective: Release HandShake 2.2.0 with bounded project recall and agent-directed follow-up.
+- Current state: Stable package and three local installs verified. Consolidated the local development builds into v2.2.0.
+- Next recommended step: Check independent agent behavior on unfamiliar projects and native plugin discovery.
 
 ## Active TODO
 
-- [ ] Check discovery and routing in native Claude Code and Cursor sessions before stable release.
+- [ ] Check discovery and routing in native Claude Code and Cursor sessions.
 
 ## Recently Completed
 
-- Tested 2.2.0-beta on four read-only project logs. No history migration needed.
+- Validated the stable ZIP against the skill source and both installation paths. Existing project records need no migration.
 
 ## Decisions
 
@@ -42,12 +42,12 @@ Updated by: Codex
 
 ## Verification And Commands
 
-- 10 CLI regression tests passed. Mirror, manifests, quick_validate, hook schemas, new project and local installs verified.
-- On four projects, returning a 2400-character view saved 96.59–99.04% versus including the full STATUS text.
+- 20 CLI regression tests passed. Mirror, manifests, quick_validate, hooks, initialization, ZIP and installed copies verified.
+- Replayed 42 CLI calls on an existing read-only project log. All outputs matched the previous local test build.
 
 ## Git Sync
 
-- Branch: main. Base: a21fb16. Release tag: v2.2.0-beta. Check live refs for publication state.
+- Branch: main. Release tag: v2.2.0. Verify live branch and tag refs before updating.
 
 ## Session Log
 
@@ -100,3 +100,18 @@ Append new entries below this line. Use `YYYY-MM-DD HH:MM` so same-day work rema
 ### 2026-12-18 22:28 - Codex
 - Prepared the v2.2.0-beta prerelease, installation ZIP and compatibility notes. Existing 2.x project logs remain in place.
 - Re-ran the 10 CLI regressions under tmp. All passed. Native Claude Code and Cursor plugin loading still needs a smoke test before stable release.
+
+### 2026-12-19 00:07 - Codex
+- Implemented optional state transitions, scoped evidence ranking and paged list reading in skills/handshake/scripts/recall*.py. Updated the mirror, documentation, manifests and CLI fixtures.
+- Compared both versions read-only with the same commands. The 12 original questions plus startup cost 17,647 → 10,364 output tokens. New paraphrases still miss 7/12. No project-specific rules or records shipped.
+- Verified 16 CLI tests and 13 matching output hashes from a ZIP install. Review and commit before switching machines. No new release or global replacement.
+
+### 2026-12-19 00:50 - Codex
+- Implemented --probe and --anchor in skills/handshake/scripts/recall*.py. Updated agent guidance, templates, hook and version metadata. No release or global installation.
+- Passed 20 CLI tests, mirror and both validators, hook checks, initialization and isolated ZIP install. Verified all 30 unmodified --search outputs against the previous local beta.
+- Measured 19/30 complete first probes and 30/30 after 7 agent rewrites and 4 expansions on one long log. Known facts and one agent, so keep independent validation open.
+
+### 2026-12-19 00:54 - Codex
+- Prepared the stable 2.2.0 distribution, retaining state tracking, compact probes, optional anchors and agent-directed follow-up. Previous public beta remains separate.
+- Verified 20 regression tests, the full skill mirror, manifests, initialization and ZIP installation. All three local skill copies passed startup, probe and anchored search checks.
+- Native plugin discovery and cross-agent generalization remain independent follow-up checks.

@@ -1,6 +1,6 @@
 # HandShake-Skill
 
-当前版本：`2.2.0-beta`
+当前版本：`2.2.0`
 
 HandShake-Skill 用来让 Codex、Claude Code、Cursor、Gemini CLI、OpenCode 等 AI 编程工具在同一个项目里连续工作。它的核心很简单：在目标项目里维护一份面向 AI 的 `docs/codex/STATUS.md`，再用中文 `version/` 记录给用户看得懂的进度和版本变化。
 
@@ -140,13 +140,23 @@ python skills\handshake\scripts\update_installed_skill.py --zip C:\Downloads\Han
 
 ```text
 python skills/handshake/scripts/recall.py .
+python skills/handshake/scripts/recall.py . --probe "采购冻结还有效吗？"
+python skills/handshake/scripts/recall.py . --probe "暂停采购" --anchor "东馆" --limit 2
 python skills/handshake/scripts/recall.py . --search "解码器 超时" --limit 3
+python skills/handshake/scripts/recall.py . --state
 python skills/handshake/scripts/recall.py . --expand L42
 python skills/handshake/scripts/recall.py . --budget 1200
 ```
 
+上面的命令按需选用。Agent 先复用已有证据。仍有缺口时用 `--probe`，普通命中每条最多 245 字符，清单和编号查询优先保留完整表格。核对主体、时间、范围和结论，证据齐全就停止。命中正确章节但内容被截断时直接展开。若只搜到相似词或过期计划，由当前 Agent 把缺失概念改写成项目常用说法，保留原问题的约束，只补查一次。仍缺证据就说明缺口，完整清单按分页提示读完。
+
+`--probe` 和 `--search` 都可用 `--anchor` 限定章节。锚点必须是已知文本，匹配会归一化大小写、全半角、空白和计量数字。包含锚点的标题优先，正文提及也可匹配。命令行只做本地检索，改写和补查判断由读取技能的 Agent 完成。仅运行一次命令不会自动调模型。
+
 - 默认输出最多 2,400 个 Unicode 字符，含换行。启动时按栏目分配空间，展示当前状态、待办、阻塞等和最近两条记录。省略号表示有截断。自定义格式尽量识别中文标题、时间列表和日期标题，无法识别时查看首尾。
-- 搜索范围仅为目标项目的 `docs/codex/STATUS.md`。短语优先，结合英文词项、中文相邻双字、命中覆盖和稀有程度排序，同分按时间和位置取新。默认最多四条。建议使用特征词、日期、函数名或路径。复制返回的 `L行号` 或 `L行号:字符偏移` 展开原文，按下一页提示继续。文件变化后重新搜索。
+- 搜索范围仅为目标项目的 `docs/codex/STATUS.md`。可以直接提问。排序综合标题、词项稀有程度、同一行的证据、问题意图和时间，默认最多四条。命中不足时改用原文特征词、日期、函数名或路径。复制返回的 `L行号` 或 `L行号:字符偏移` 展开原文，按下一页提示继续。文件变化后重新搜索。
+- 长期待办和规则可在带时间的日志中独占一行，例如 `- [OPEN] audit: 核对引用`，完成时追加 `- [DONE] audit: 引用已核对`。同一编号忽略大小写，按时间取新，同一时间取靠后的行，无日期的行只作初始值。`--state` 列出每个编号的最新状态，含已关闭项，按提示用 `--skip` 翻页。
+- 进行中用 OPEN、PENDING、BLOCKED，暂停用 PAUSED。决定、边界、排除和等价映射分别用 PIN、BOUNDARY、EXCLUDE、EQUIVALENT，结束用 DONE、CANCELLED、SUPERSEDED。无需回填历史。旧日志中的 `[check?]` 只提示可能的缺口，同版本的后续结果可替代旧摘要中的待验收标题，有歧义时展开核对。
+- 清单优先返回完整表格。出现 `n/total rows` 时，按 `--expand` 提示续读。行数只统计对应章节，不能据此断定项目只有这一张表。安装时请保留同目录的 `recall_index.py`。
 - 命令用 Python 标准库在本机扫描 Markdown。字符预算限制返回给模型的文本，磁盘读取仍随文件长度增长。无需后台服务、向量模型或持久索引。不会上传内容、自动采集对话或删除历史。
 - 更新快照时用新状态替换过时状态，保留未解决的问题和长期约束。标准日志可将一条完整 UTF-8 记录从标准输入传给 `--append`。首行用 `### YYYY-MM-DD HH:MM - agent`，正文简述变化、验证和下一步。相同记录重试不会重复追加。该选项不更新快照或中文进度，也不改写自定义布局。
 - 设计参考 [dsh-memsearch 0.1.7](https://github.com/clouwer/dsh-memsearch) 的轻提示、按需回忆和防重复写入，保留 HandShake 的项目内单文件记录。

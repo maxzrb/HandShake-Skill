@@ -4,7 +4,7 @@ This directory stores the single AI-facing operational status record for Codex a
 
 ## Mandatory Status Entry
 
-Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
+Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Use `--probe` for missing evidence. If insufficient, expand a relevant hit with `--expand` or rephrase once in project terms. Check tagged records with `--state`. Treat `[check?]` as a lead. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 
 `STATUS.md` is the only AI-facing operational source of truth. This `INDEX.md` is only a navigation file; it does not replace reading `STATUS.md`.
 

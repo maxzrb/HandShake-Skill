@@ -9,7 +9,7 @@ Before substantial work, the active AI agent must:
 1. Read this file.
 2. If running in Claude Code, read `CLAUDE.md` if present.
 3. Read `docs/codex/INDEX.md` for navigation.
-4. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Search with `--search` and expand relevant hits with `--expand`. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
+4. Read `docs/codex/STATUS.md` through the installed HandShake skill’s `python "<skill>/scripts/recall.py" "<project>"`. Use `--probe` for missing evidence. If insufficient, expand a relevant hit with `--expand` or rephrase once in project terms. Check tagged records with `--state`. Treat `[check?]` as a lead. Without the script, read snapshot, open tasks, blockers and the last two dated entries by range. Skip full logs and version files at startup.
 5. If this is a Git repository:
    a. Run `git pull --ff-only` to synchronize with the remote before making any changes.
    b. Run `git status` to see branch, commit, staged, unstaged, and untracked files.

@@ -2,15 +2,26 @@
 
 ## Current Release
 
-Version: 2.2.0-beta
+Version: 2.2.0
+Date: 2026-12-19
+Status: stable release
+
+- Resume long projects through a bounded view of STATUS and expand source passages on demand.
+- Use optional stable IDs to track decisions, open work, paused tasks and exclusions. Read the latest state per ID with `--state`.
+- Start with `--probe`. The agent can expand a relevant hit or rephrase once, optionally restricting sections with `--anchor`.
+- Search, page tables and append logs with the local Python standard library. Existing 2.x records need no migration.
+- Install the full package, including `scripts/recall_index.py`. The unpublished development builds labeled 2.3.0-beta and 2.4.0-beta were consolidated into this release.
+
+## Previous Releases
+
+### 2.2.0-beta
+
 Date: 2026-12-18
 Status: beta prerelease
 
 - Bounded STATUS startup, ranked Chinese and English lookup, paged expansion and retry-safe entry append.
 - Moved maintenance details out of the startup skill and aligned hooks and templates.
 - Existing 2.x Markdown is read in place. No database, index rebuild or migration. Use manual append on custom layouts.
-
-## Previous Releases
 
 ### 2.1.0-beta
 

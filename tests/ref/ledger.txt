@@ -1,0 +1,11 @@
+[PENDING] cite: 等待确认
+[BLOCKED] assets: 缺少授权
+[OPEN] review: 复核脚注
+[EQUIVALENT] scale: 保留本地换算
+[EXCLUDE] drafts: 排除草稿
+[BOUNDARY] data: 截止第七期
+[SUPERSEDED] old: 停用旧口径
+[CANCELLED] layout: 取消双栏
+[PAUSED] survey: 暂停调查
+[DONE] artwork: 插图已验收
+[PIN] sources: 只用公开来源
